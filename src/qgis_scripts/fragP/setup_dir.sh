@@ -1,0 +1,60 @@
+#!/bin/bash
+
+PROJECT_ROOT=$1
+
+RANDOM_PERCENT=$2     # percentage of random deforestation
+PROTECTED_FOREST=$3     # percentage of protected forest
+
+PIXEL_RESOLUTION=$4
+
+# defining directories
+DATA_DIR="$PROJECT_ROOT/data"
+DB_DIR="$DATA_DIR/qgis_dump/fragP/$PIXEL_RESOLUTION"
+RESULTS_DIR="$DATA_DIR/results/fragP/$PIXEL_RESOLUTION"
+
+# --- CREATE DIRECTORIES ---
+
+# Create the nested DB directory structure for intermediate TIFFs
+TARGET_DB_DIR="$DB_DIR/$PROTECTED_FOREST/$RANDOM_PERCENT"
+mkdir -p "$TARGET_DB_DIR"
+
+# Define the output file path (stays in RESULTS)
+mkdir -p $RESULTS_DIR
+OUTFILE="$RESULTS_DIR/f_${PROTECTED_FOREST}_r_${RANDOM_PERCENT}.csv"
+
+# -------- DEFINE RANDOM AND MASK RASTER PATHS ---------
+RAND_RAST="$DB_DIR/rand_$PIXEL_RESOLUTION.tiff"
+MASK_VECT="$DB_DIR/mask_$PIXEL_RESOLUTION.gpkg"
+GRID_VECT="$DB_DIR/grid_$PIXEL_RESOLUTION.gpkg"
+GRID_VECT_SUBSET="$DB_DIR/grid_subset_$PIXEL_RESOLUTION.gpkg"
+
+
+
+# --- DEFINE RASTER PATHS (Now in TARGET_DB_DIR) ---
+RANDOM_VECT="$TARGET_DB_DIR/random_grid_$PIXEL_RESOLUTION.gpkg"
+RAND_MASKED="$TARGET_DB_DIR/random_masked_$PIXEL_RESOLUTION.tiff"
+MASK_UPDATED_RAST="$TARGET_DB_DIR/mask_updated_$PIXEL_RESOLUTION.tiff"
+
+BINARY_RAST="$TARGET_DB_DIR/binary_$PIXEL_RESOLUTION.tiff"
+FILLED_RAST="$TARGET_DB_DIR/filled_$PIXEL_RESOLUTION.tiff"
+TRANS_RAST="$TARGET_DB_DIR/translated_$PIXEL_RESOLUTION.tiff"
+
+CLUMP_RAST="$TARGET_DB_DIR/clumped_$PIXEL_RESOLUTION.tiff"
+CLUMP_TAB="$TARGET_DB_DIR/clumped_$PIXEL_RESOLUTION.gpkg"
+
+
+echo $TARGET_DB_DIR \
+    $RAND_RAST \
+    $MASK_VECT \
+    $GRID_VECT \
+    $GRID_VECT_SUBSET \
+    $RANDOM_VECT \
+    $RAND_MASKED \
+    $MASK_UPDATED_RAST \
+    $BINARY_RAST \
+    $FILLED_RAST \
+    $TRANS_RAST \
+    $CLUMP_RAST \
+    $CLUMP_TAB \
+    $OUTFILE
+

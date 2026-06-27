@@ -1,0 +1,11 @@
+import sys
+
+PERCENT_DEFOREST = float(sys.argv[1])   # percentage of deforestation   
+PERCENT_BORDER_DEFOREST = float(sys.argv[2])     # percentage of border deforestation
+
+
+PERCENT_RANDOM_DEFOREST = PERCENT_DEFOREST * (1 - PERCENT_BORDER_DEFOREST)
+PERCENT_BORDER_DEFOREST = PERCENT_DEFOREST * (PERCENT_BORDER_DEFOREST)
+
+
+print(f"{PERCENT_RANDOM_DEFOREST} {PERCENT_BORDER_DEFOREST}")

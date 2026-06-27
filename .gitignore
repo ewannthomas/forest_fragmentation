@@ -1,0 +1,6 @@
+data
+grassdb
+.frag
+docs
+logs
+**/*/__pycache__
